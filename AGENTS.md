@@ -6,10 +6,9 @@ agent conversation, so it describes only what is stable and true of the project.
 ## Project
 
 QuizMaker is a greenfield app for teachers to collaborate on a shared MCQ test bank.
-Phase 1 (register/login/logout foundation) is in progress: D1 `users` table and User
-Service are in place; auth HTTP endpoints and UI are not yet built. The technical PRD
-in `ai-workspace/register-login-logout_prd.md` is the source of truth for the current
-phase of work.
+Phase 1–2 of register/login/logout are in place: D1 `users` table, User Service, and
+auth API endpoints (`/api/auth/register|login|logout`). UI flows are not built yet.
+The technical PRD in `ai-workspace/register-login-logout_prd.md` is the source of truth.
 
 ## Stack
 

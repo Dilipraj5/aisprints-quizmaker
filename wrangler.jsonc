@@ -20,15 +20,19 @@
 	},
 	/**
 	 * D1 binding for the QuizMaker user store.
-	 * Replace database_id after running: npx wrangler d1 create quizmaker-db
-	 * Local migrations work with this placeholder; remote deploy needs a real id.
 	 */
 	"d1_databases": [
 		{
 			"binding": "DB",
 			"database_name": "quizmaker-db",
-			"database_id": "00000000-0000-0000-0000-000000000001",
+			"database_id": "ecbf9405-ac90-450c-ba93-9529c18e973c",
 			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "quizmaker_app_database",
+			"database_name": "quizmaker-app-database",
+			"database_id": "39f90693-6b9e-4278-9fbe-12c1466010c4",
+			"remote": true
 		}
 	]
 	/**

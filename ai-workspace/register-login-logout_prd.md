@@ -287,7 +287,7 @@ Write these Vitest specs first (suggested file: `src/lib/user-service.test.ts`):
 
 ---
 
-### Phase 2: Auth API Endpoints - PLANNED
+### Phase 2: Auth API Endpoints - COMPLETED
 
 **Objective**: Expose register, login, and logout HTTP endpoints that use the User Service.
 
@@ -338,12 +338,12 @@ Write these Vitest specs first (suggested files under `src/app/api/auth/**/*.tes
 
 #### Phase acceptance criteria (validate alongside tests)
 
-- [ ] Register endpoint creates users only through the User Service
-- [ ] Login endpoint reads and verifies users only through the User Service
-- [ ] Logout endpoint is available and returns success for the simple phase-1 flow
-- [ ] Duplicate username or email on register returns a conflict error
-- [ ] Invalid login credentials return 401 without exposing password hashes
-- [ ] No social login, OAuth, JWT, cookies, or session-management mechanism is introduced
+- [x] Register endpoint creates users only through the User Service
+- [x] Login endpoint reads and verifies users only through the User Service
+- [x] Logout endpoint is available and returns success for the simple phase-1 flow
+- [x] Duplicate username or email on register returns a conflict error
+- [x] Invalid login credentials return 401 without exposing password hashes
+- [x] No social login, OAuth, JWT, cookies, or session-management mechanism is introduced
 
 #### Expected final state (Green)
 
@@ -426,11 +426,13 @@ Write these Vitest specs first (suggested files: `src/lib/password.test.ts`, plu
 - `src/lib/user-service.ts` - User Service: create, update, delete, and read for auth (D1 + in-memory repositories)
 - `src/lib/user-service.test.ts` - Vitest tests for User Service (Phase 1; written first)
 - `migrations/0001_create_users.sql` - D1 `users` table schema and indexes
-- `vitest.config.ts` - Vitest runner configuration
-- `src/app/api/auth/register/route.ts` (planned) - Register endpoint
-- `src/app/api/auth/login/route.ts` (planned) - Login endpoint
-- `src/app/api/auth/logout/route.ts` (planned) - Logout endpoint
-- `src/app/api/auth/**/*.test.ts` (planned) - Vitest tests for auth endpoints (Phase 2; write first)
+- `vitest.config.mts` - Vitest runner configuration
+- `src/lib/auth/register.ts` / `login.ts` / `logout.ts` - Auth handlers (User Service injected; unit-tested)
+- `src/lib/auth/register.test.ts` / `login.test.ts` / `logout.test.ts` - Phase 2 Vitest tests (written first)
+- `src/lib/auth/schemas.ts` - Zod request schemas for register/login
+- `src/app/api/auth/register/route.ts` - Register endpoint
+- `src/app/api/auth/login/route.ts` - Login endpoint
+- `src/app/api/auth/logout/route.ts` - Logout endpoint
 - `src/app/register/page.tsx` (planned) - Registration UI
 - `src/app/login/page.tsx` (planned) - Login UI
 - `src/app/mcq/page.tsx` (planned) - Stub MCQ page
@@ -485,15 +487,15 @@ await userService.createUser({
 - [x] Plain-text passwords are never written to the database
 - [ ] Register and login clients hash the password before the HTTP POST body is sent
 - [x] User Service supports create, update, and delete user operations
-- [ ] Register endpoint creates users only through the User Service
-- [ ] Login endpoint reads and verifies users only through the User Service
-- [ ] Logout endpoint is available and returns success for the simple phase-1 flow
+- [x] Register endpoint creates users only through the User Service
+- [x] Login endpoint reads and verifies users only through the User Service
+- [x] Logout endpoint is available and returns success for the simple phase-1 flow
 - [ ] Successful registration redirects (or navigates) to the stub MCQ page
 - [ ] Successful login redirects (or navigates) to the stub MCQ page
 - [ ] Stub MCQ page does not implement MCQ create/manage functionality
-- [ ] Duplicate username or email on register returns a conflict error
-- [ ] Invalid login credentials return 401 without exposing password hashes
-- [ ] No social login, OAuth, JWT, cookies, or session-management mechanism is introduced
+- [x] Duplicate username or email on register returns a conflict error
+- [x] Invalid login credentials return 401 without exposing password hashes
+- [x] No social login, OAuth, JWT, cookies, or session-management mechanism is introduced
 - [ ] Each implementation phase followed TDD with Vitest (tests written first, Red observed, then Green) and phase exit required green tests plus phase acceptance criteria
 
 ---
@@ -598,6 +600,6 @@ await userService.createUser({
 ## Current Status
 
 **Last Updated**: 2026-08-26
-**Current Phase**: Phase 1 - Database and User Service
-**Status**: COMPLETED — awaiting review before Phase 2
-**Next Steps**: After review/approval, begin Phase 2 by writing failing Vitest tests for auth endpoints, then implement register/login/logout routes
+**Current Phase**: Phase 2 - Auth API Endpoints
+**Status**: COMPLETED — awaiting review before Phase 3
+**Next Steps**: After review/approval, begin Phase 3 by writing failing Vitest tests for client hashing and UI flows, then implement register/login/mcq pages
