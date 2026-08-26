@@ -6,9 +6,10 @@ agent conversation, so it describes only what is stable and true of the project.
 ## Project
 
 QuizMaker is a greenfield app for teachers to collaborate on a shared MCQ test bank.
-Phase 1–2 of register/login/logout are in place: D1 `users` table, User Service, and
-auth API endpoints (`/api/auth/register|login|logout`). UI flows are not built yet.
-The technical PRD in `ai-workspace/register-login-logout_prd.md` is the source of truth.
+Phases 1–3 of register/login/logout are implemented: D1 `users` table, User Service,
+auth API endpoints, and UI flows (`/register`, `/login`, stub `/mcq`). Real MCQ
+features are not built yet. The technical PRD in
+`ai-workspace/register-login-logout_prd.md` is the source of truth.
 
 ## Stack
 

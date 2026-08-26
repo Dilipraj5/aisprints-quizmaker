@@ -353,7 +353,7 @@ Write these Vitest specs first (suggested files under `src/app/api/auth/**/*.tes
 
 ---
 
-### Phase 3: UI Flows and Stub MCQ Page - PLANNED
+### Phase 3: UI Flows and Stub MCQ Page - COMPLETED
 
 **Objective**: Teachers can register, log in, log out, and land on the stub MCQ page.
 
@@ -404,11 +404,11 @@ Write these Vitest specs first (suggested files: `src/lib/password.test.ts`, plu
 
 #### Phase acceptance criteria (validate alongside tests)
 
-- [ ] Register and login clients hash the password before the HTTP POST body is sent
-- [ ] Successful registration redirects (or navigates) to the stub MCQ page
-- [ ] Successful login redirects (or navigates) to the stub MCQ page
-- [ ] Stub MCQ page does not implement MCQ create/manage functionality
-- [ ] Logout returns the user to the login entry UI and clears local auth UI state
+- [x] Register and login clients hash the password before the HTTP POST body is sent
+- [x] Successful registration redirects (or navigates) to the stub MCQ page
+- [x] Successful login redirects (or navigates) to the stub MCQ page
+- [x] Stub MCQ page does not implement MCQ create/manage functionality
+- [x] Logout returns the user to the login entry UI and clears local auth UI state
 
 #### Expected final state (Green)
 
@@ -433,11 +433,13 @@ Write these Vitest specs first (suggested files: `src/lib/password.test.ts`, plu
 - `src/app/api/auth/register/route.ts` - Register endpoint
 - `src/app/api/auth/login/route.ts` - Login endpoint
 - `src/app/api/auth/logout/route.ts` - Logout endpoint
-- `src/app/register/page.tsx` (planned) - Registration UI
-- `src/app/login/page.tsx` (planned) - Login UI
-- `src/app/mcq/page.tsx` (planned) - Stub MCQ page
-- `src/lib/password.ts` (planned) - Shared hashing helpers / algorithm choice for client + comparison contract
-- `src/lib/password.test.ts` (planned) - Vitest tests for hashing contract (Phase 3; write first)
+- `src/lib/password.ts` - Shared SHA-256 hashing helper (client register/login contract)
+- `src/lib/password.test.ts` - Vitest tests for hashing contract (Phase 3; written first)
+- `src/lib/auth/client-auth.ts` - Client submit/logout helpers + local user display state
+- `src/lib/auth/client-auth.test.ts` - Phase 3 Vitest tests for UI auth flows (written first)
+- `src/app/register/page.tsx` - Registration UI
+- `src/app/login/page.tsx` - Login UI
+- `src/app/mcq/page.tsx` - Stub MCQ page
 
 ### Implementation Patterns
 
@@ -485,18 +487,18 @@ await userService.createUser({
 - [x] `users` table exists with primary key, first name, last name, username, email, and password hash columns
 - [x] Username and email may be set to the same value for a single user
 - [x] Plain-text passwords are never written to the database
-- [ ] Register and login clients hash the password before the HTTP POST body is sent
+- [x] Register and login clients hash the password before the HTTP POST body is sent
 - [x] User Service supports create, update, and delete user operations
 - [x] Register endpoint creates users only through the User Service
 - [x] Login endpoint reads and verifies users only through the User Service
 - [x] Logout endpoint is available and returns success for the simple phase-1 flow
-- [ ] Successful registration redirects (or navigates) to the stub MCQ page
-- [ ] Successful login redirects (or navigates) to the stub MCQ page
-- [ ] Stub MCQ page does not implement MCQ create/manage functionality
+- [x] Successful registration redirects (or navigates) to the stub MCQ page
+- [x] Successful login redirects (or navigates) to the stub MCQ page
+- [x] Stub MCQ page does not implement MCQ create/manage functionality
 - [x] Duplicate username or email on register returns a conflict error
 - [x] Invalid login credentials return 401 without exposing password hashes
 - [x] No social login, OAuth, JWT, cookies, or session-management mechanism is introduced
-- [ ] Each implementation phase followed TDD with Vitest (tests written first, Red observed, then Green) and phase exit required green tests plus phase acceptance criteria
+- [x] Each implementation phase followed TDD with Vitest (tests written first, Red observed, then Green) and phase exit required green tests plus phase acceptance criteria
 
 ---
 
@@ -600,6 +602,6 @@ await userService.createUser({
 ## Current Status
 
 **Last Updated**: 2026-08-26
-**Current Phase**: Phase 2 - Auth API Endpoints
-**Status**: COMPLETED — awaiting review before Phase 3
-**Next Steps**: After review/approval, begin Phase 3 by writing failing Vitest tests for client hashing and UI flows, then implement register/login/mcq pages
+**Current Phase**: Phase 3 - UI Flows and Stub MCQ Page
+**Status**: COMPLETED — awaiting review
+**Next Steps**: After review/approval, commit and push Phase 3 to `feature/register-login-logout`
