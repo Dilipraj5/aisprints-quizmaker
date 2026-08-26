@@ -12,8 +12,14 @@ export default function Home() {
         </p>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button render={<Link href="/login" />}>Log in</Button>
-        <Button variant="outline" render={<Link href="/register" />}>
+        <Button nativeButton={false} render={<Link href="/login" />}>
+          Log in
+        </Button>
+        <Button
+          variant="outline"
+          nativeButton={false}
+          render={<Link href="/register" />}
+        >
           Register
         </Button>
       </div>

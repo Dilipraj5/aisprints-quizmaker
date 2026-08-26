@@ -7,16 +7,17 @@ import {
   getCurrentUser,
   getMcqStubContent,
   submitLogout,
+  subscribeCurrentUser,
 } from "@/lib/auth/client-auth";
-
-function subscribe() {
-  return () => {};
-}
 
 export default function McqStubPage() {
   const router = useRouter();
   const stub = getMcqStubContent();
-  const user = useSyncExternalStore(subscribe, getCurrentUser, () => null);
+  const user = useSyncExternalStore(
+    subscribeCurrentUser,
+    getCurrentUser,
+    () => null,
+  );
   const [pending, setPending] = useState(false);
 
   async function onLogout() {

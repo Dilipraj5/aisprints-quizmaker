@@ -1,10 +1,5 @@
 import { hashPassword } from "@/lib/password";
 
-const USER_STORAGE_KEY = "quizmaker.currentUser";
-
-/** Fallback when `localStorage` is unavailable (e.g. Vitest node environment). */
-let memoryUser: string | null = null;
-
 export type PublicUser = {
   id: string;
   firstName: string;
@@ -12,6 +7,23 @@ export type PublicUser = {
   username: string;
   email: string;
 };
+
+const USER_STORAGE_KEY = "quizmaker.currentUser";
+
+/** Fallback when `localStorage` is unavailable (e.g. Vitest node environment). */
+let memoryUser: string | null = null;
+
+/** Cached snapshot so useSyncExternalStore getSnapshot returns a stable reference. */
+let cachedUser: PublicUser | null | undefined;
+let cachedRaw: string | null | undefined;
+
+const listeners = new Set<() => void>();
+
+function notifyCurrentUserListeners(): void {
+  for (const listener of listeners) {
+    listener();
+  }
+}
 
 export type AuthSuccess = {
   ok: true;
@@ -65,15 +77,27 @@ export function setCurrentUser(user: PublicUser): void {
   } else {
     memoryUser = raw;
   }
+  cachedRaw = raw;
+  cachedUser = user;
+  notifyCurrentUserListeners();
 }
 
 export function getCurrentUser(): PublicUser | null {
   const s = storage();
   const raw = s ? s.getItem(USER_STORAGE_KEY) : memoryUser;
-  if (!raw) return null;
+  if (raw === cachedRaw) {
+    return cachedUser ?? null;
+  }
+  cachedRaw = raw;
+  if (!raw) {
+    cachedUser = null;
+    return null;
+  }
   try {
-    return JSON.parse(raw) as PublicUser;
+    cachedUser = JSON.parse(raw) as PublicUser;
+    return cachedUser;
   } catch {
+    cachedUser = null;
     return null;
   }
 }
@@ -81,6 +105,31 @@ export function getCurrentUser(): PublicUser | null {
 export function clearCurrentUser(): void {
   storage()?.removeItem(USER_STORAGE_KEY);
   memoryUser = null;
+  cachedRaw = null;
+  cachedUser = null;
+  notifyCurrentUserListeners();
+}
+
+/** Subscribe to current-user changes for useSyncExternalStore. */
+export function subscribeCurrentUser(onStoreChange: () => void): () => void {
+  listeners.add(onStoreChange);
+  if (typeof window !== "undefined") {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === USER_STORAGE_KEY || event.key === null) {
+        cachedRaw = undefined;
+        cachedUser = undefined;
+        onStoreChange();
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      listeners.delete(onStoreChange);
+      window.removeEventListener("storage", onStorage);
+    };
+  }
+  return () => {
+    listeners.delete(onStoreChange);
+  };
 }
 
 async function readErrorMessage(response: Response): Promise<{

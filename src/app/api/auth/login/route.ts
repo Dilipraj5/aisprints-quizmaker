@@ -11,6 +11,6 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   const { env } = await getCloudflareContext({ async: true });
-  const users = createUserService(env.DB);
+  const users = createUserService(env.quizmaker_app_database);
   return handleLogin(users, body);
 }

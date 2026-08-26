@@ -198,6 +198,17 @@ describe("submitLogout", () => {
   });
 });
 
+describe("getCurrentUser", () => {
+  beforeEach(() => {
+    clearCurrentUser();
+  });
+
+  it("returns a stable object reference for useSyncExternalStore", () => {
+    setCurrentUser(user);
+    expect(getCurrentUser()).toBe(getCurrentUser());
+  });
+});
+
 describe("getMcqStubContent", () => {
   it("returns placeholder content only (no MCQ create/manage controls)", () => {
     const content = getMcqStubContent();
