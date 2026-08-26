@@ -5,15 +5,11 @@ agent conversation, so it describes only what is stable and true of the project.
 
 ## Project
 
-<!--
-Replace this section during Sprint 1 with a short description of what you are building:
-the problem, the primary user, and the current state. Two or three sentences.
-Keep it current. An out-of-date description here misleads every future conversation.
--->
-
-This is an unmodified AISprints starter. No application features have been built yet.
-The technical PRD in `ai-workspace/` is the source of truth for what is being built and
-for the current phase of work.
+QuizMaker is a greenfield app for teachers to collaborate on a shared MCQ test bank.
+Phase 1 (register/login/logout foundation) is in progress: D1 `users` table and User
+Service are in place; auth HTTP endpoints and UI are not yet built. The technical PRD
+in `ai-workspace/register-login-logout_prd.md` is the source of truth for the current
+phase of work.
 
 ## Stack
 
@@ -24,8 +20,9 @@ for the current phase of work.
 - **TypeScript** in strict mode
 - **Wrangler** for Cloudflare configuration, secrets, and deployment
 
-No database, authentication, testing framework, or AI SDK is installed yet. Do not
-write code that imports one without adding it first and telling the user.
+No authentication, testing framework beyond Vitest, or AI SDK is installed for app
+features yet beyond Phase 1 User Service + D1. Do not write code that imports a missing
+dependency without adding it first and telling the user.
 
 ## Layout
 
